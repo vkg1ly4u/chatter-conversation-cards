@@ -26,7 +26,7 @@ nav button[aria-pressed=true],#next,dialog button {background:var(--ink);color:w
 .stack:before,.stack:after,article,dialog {border:2.5px solid var(--ink);border-radius:32px}
 .stack:before,.stack:after {content:'';position:absolute;inset:0;z-index:-2;background:#ffbd85;transform:rotate(-3deg) translateY(5px)}
 .stack:after {background:#acdcca;transform:rotate(2.6deg) translateY(5px);z-index:-1}
-article {position:relative;background:#d6c6ff;overflow:hidden;min-height:clamp(360px,46vh,470px);display:grid;place-items:center;padding:84px 7% 146px}
+article {position:relative;background:#d6c6ff;overflow:hidden;min-height:clamp(360px,46vh,470px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:84px 7% 54px}
 #category {position:absolute;top:39px;display:flex;align-items:center;gap:13px;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
 #category:before,#category:after {content:"✦";font-size:18px}
 h1 {font:bold clamp(32px,4vw,50px)/1.09 Georgia,serif;letter-spacing:-.045em;text-wrap:balance;margin:0}
@@ -53,14 +53,14 @@ h2 {margin:0;font: bold 32px Georgia,serif}
   #help {font-size:13px}
   main {padding-top:16px}
   .stack {margin:32px auto 39px}
-  article {min-height:clamp(316px,45svh,405px);padding:72px 6% 16vw}
+  article {min-height:clamp(316px,45svh,405px);padding:72px 6% 11vw}
   #category {top:26px;font-size:11px}
   h1 {font-size:clamp(27px,7.6vw,42px)}
 }
 @media(max-width:540px){
   nav {max-width:410px;padding:0 4px}
   nav button {font-size:12px;padding:11px 8px}
-  article {padding-bottom:max(72px,17vw)}
+  article {padding-bottom:17vw}
   .friends {width:100%;left:0}
   .controls button {height:54px}
   #back {width:54px}
@@ -74,6 +74,65 @@ h2 {margin:0;font: bold 32px Georgia,serif}
   .stack {margin-block:38px 44px}
   h1 {font-size:clamp(35px,4vw,44px)}
 }
+.question {display:flex;justify-content:center}
+.extras {display:flex;gap:10px;margin-top:24px;z-index:1}
+.extras button {background:var(--paper);border:2px solid var(--ink);box-shadow:0 3px var(--ink);min-height:46px}
+#twist {background:#ffcf47}
+#spark {background:#fffaf0}
+.extras button[aria-expanded=true] {box-shadow:none;transform:translateY(3px)}
+#reveal {font-size:17px;line-height:1.4;max-width:420px;text-wrap:balance}
+#reveal strong {display:block;font-size:19px;margin:18px 0 3px}
+.friends {pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  #reveal strong {animation:pop .25s ease-out}
+  @keyframes pop {from {transform:scale(.85) rotate(-3deg)} 70% {transform:scale(1.05)}}
+}
+@media(max-width:540px){
+  .extras {gap:7px;margin-top:18px}
+  .extras button {padding:9px 10px;font-size:14px;gap:5px}
+  #reveal {font-size:15px}
+  article {padding-top:60px}
+  #category {top:20px}
+  .stack {margin:24px auto 30px}
+}
+@media(min-width:541px) and (max-width:760px){
+  article {padding-bottom:16vw}
+}
+@media(max-height:680px) and (max-width:540px){
+  header {padding-block:10px}
+  main {padding-top:8px}
+}
+[hidden] {display:none}
+#mine {margin-left:auto;margin-right:22px;background:#ffcf47;min-height:44px;padding:8px 14px;gap:5px}
+#mine span,#closeEditor {font-size:23px;line-height:1}
+.question {max-width:100%}
+h1,#saved {overflow-wrap:anywhere}
+#editor {width:min(480px,95vw);max-height:92dvh;padding:clamp(16px,4vw,28px)}
+.row {display:flex;align-items:center;justify-content:space-between;gap:6px}
+#editor button {min-height:44px;padding:8px 13px}
+#editor button:not(#save) {background:transparent;color:inherit}
+#closeEditor {width:44px;flex-shrink:0}
+#privacy,#notice,small {font-size:14px;line-height:1.4}
+#editor label,#saved strong {display:block;font-weight:bold;margin-bottom:6px}
+textarea,select {display:block;width:100%;font:inherit;color:inherit;background:white;border:1.5px solid;border-radius:12px;padding:12px}
+textarea {resize:vertical;margin-bottom:14px}
+small {display:block;margin:6px 0 16px}
+#notice {font-weight:bold}
+#saved {list-style:none;padding:0;line-height:1.4}
+#saved li {border-top:1px solid #c6bfb3;padding:14px 0}
+#saved strong {font-size:13px;color:#604194}
+#saved button {display:inline-flex;margin:10px 8px 0 0}
+@media(max-width:600px){
+  #help span {display:none}
+  #help {width:44px;height:44px}
+  #help svg {width:24px}
+  #mine {margin-right:0;font-size:13px;padding:8px}
+  header {padding-inline:3%}
+  .brand {font-size:23px;gap:4px}
+  .brand svg {width:32px}
+  #editor h2 {font-size:26px}
+  #editor button {font-size:14px}
+}
 </style>
 <header>
   <div class="brand"><svg viewBox="0 0 54 46" aria-hidden="true">
@@ -81,14 +140,26 @@ h2 {margin:0;font: bold 32px Georgia,serif}
     <path fill="#ff886c" d="M8 29C-6 15 7 1 21 2C45 1 46 34 18 33L6 39Z"/>
     <path d="M14 14v3m12-3v3m-10 5q4 5 8 0"/>
   </svg>Chatter</div>
-  <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3v.1"/></svg>How to play</button>
+  <button id="mine" aria-haspopup="dialog"><span aria-hidden="true">+</span> My questions</button>
+  <button id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3v.1"/></svg><span>How to play</span></button>
 </header>
 <main>
   <nav aria-label="Question category"></nav>
   <div class="stack">
-    <article aria-live="polite" aria-atomic="true">
+    <article>
+      <div class="question" aria-live="polite" aria-atomic="true">
       <div id="category"></div>
       <h1></h1>
+      </div>
+      <div id="reveal" role="status" aria-atomic="true"></div>
+      <div class="extras">
+        <button id="twist" aria-expanded="false" aria-controls="reveal" aria-description="Before answering, reveal a playful way to take turns.">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><g transform="rotate(-12 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3.5" d="M8 8h.1M16 16h.1M12 12h.1"/></g></svg>Twist
+        </button>
+        <button id="spark" aria-expanded="false" aria-controls="reveal" aria-description="After answering, reveal a follow-up question.">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2v6m-3-3h6"/></svg>Story spark
+        </button>
+      </div>
       <svg class="friends" viewBox="0 0 760 150" aria-hidden="true">
         <g transform="translate(74 137) rotate(-15)">
           <path id="sun" fill="#ffcf47"/>
@@ -109,14 +180,36 @@ h2 {margin:0;font: bold 32px Georgia,serif}
     <button id="back" aria-label="Previous question"><svg viewBox="0 0 24 24"><path d="M4 12h16M11 5l-7 7 7 7"/></svg></button>
     <button id="next">Next card <svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
   </div>
-  <p>Answer out loud. Skip any card, anytime.</p>
+  <p>Answer out loud. Skip any card, anytime.<br>Try a Twist before answering or a Story spark after.</p>
 </main>
 <dialog aria-labelledby="instructions">
   <h2 id="instructions">How to play</h2>
   <p>Read the card aloud. Anyone can answer, ask a follow-up, or just listen. Pass the device along whenever you like.</p>
+  <p>Try a <b>Twist</b> before answering, or a <b>Story spark</b> afterward. Tap again to hide it. Both are optional.</p>
   <p>Use <b>Next card</b> to draw or skip. The back arrow revisits earlier cards in this deck.</p>
   <p><b>Mix it up</b> shuffles the first four categories. Pick <b>Deeper</b> only if everyone feels up for it.</p>
   <form method="dialog"><button>Got it</button></form>
+</dialog>
+<dialog id="editor" aria-labelledby="editorTitle" aria-describedby="privacy">
+  <div class="row">
+    <h2 id="editorTitle">My questions</h2>
+    <button id="closeEditor" aria-label="Close my questions">×</button>
+  </div>
+  <p id="privacy">Saved only in this browser on this device. Questions aren’t synced. Anyone using this browser can see them.</p>
+  <form id="questionForm">
+    <label for="prompt">Question</label>
+    <textarea id="prompt" rows="3" maxlength="160" required autofocus placeholder="What would you love to try?"></textarea>
+    <label for="group">Category</label>
+    <select id="group"></select>
+    <small>Deeper questions stay out of Mix it up.</small>
+    <div class="row">
+      <button id="save">Add question</button>
+      <button type="button" id="cancelEdit" hidden>Cancel</button>
+    </div>
+  </form>
+  <p id="notice" role="status"></p>
+  <h3>Saved questions</h3>
+  <ul id="saved"></ul>
 </dialog>
 <script>const groups = {
   'Light & fun': [
@@ -198,7 +291,8 @@ h2 {margin:0;font: bold 32px Georgia,serif}
 const cards = Object.entries(groups).flatMap(([group, prompts]) =>
   prompts.map(prompt => ({group, prompt})));
 
-function makeDeck(random = Math.random) {
+function makeDeck(random = Math.random, custom = []) {
+  const pool = cards.concat(custom);
   let mode;
   let remaining = [];
   let history = [];
@@ -214,7 +308,7 @@ function makeDeck(random = Math.random) {
     }
     if (position + 1 < history.length) return history[++position];
     if (!remaining.length) {
-      remaining = cards.filter(card => mode === 'Mix it up'
+      remaining = pool.filter(card => mode === 'Mix it up'
         ? card.group !== 'Deeper' : card.group === mode);
       // Keep the last prompt out of the first draw after a shuffle or filter change.
       const index = remaining.indexOf(previous);
@@ -233,9 +327,40 @@ function makeDeck(random = Math.random) {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = {cards, makeDeck};
+
+const twists = [
+  ['Guess first', 'Before you answer, let the others guess what you’ll say.'],
+  ['All-play', 'Everyone gets a turn with this question. Passing is always fine.'],
+  ['Pass it on', 'After you answer, choose who draws the next card.']
+];
+
+function cardExtras(group, random = Math.random) {
+  const sparks = ['What little detail would you add?', 'What made you think of that?',
+    'Who would you love to share that with?'];
+  if (group === 'Stories') sparks.push('What happened next?', 'What do you remember most clearly?');
+  if (group === 'Imagination') sparks.push('What could go hilariously wrong?', 'What would you do first?');
+  const pick = list => list[Math.floor(random() * list.length)];
+  return {twist: pick(twists), spark: ['Story spark', pick(sparks)]};
+}
+if (typeof module !== 'undefined') module.exports = {cards, makeDeck, cardExtras, validQuestion};
+
+function validQuestion(card) {
+  return typeof card?.group === 'string' && Object.hasOwn(groups, card.group)
+    && typeof card.prompt === 'string' && card.prompt.length <= 160
+    && card.prompt.trim().length > 0;
+}
 </script>
-<script>const deck = makeDeck();
+<script>const storageKey = "chatter.questions.v1";
+let custom = [];
+let storageError = false;
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+  if (!Array.isArray(stored) || !stored.every(validQuestion)) throw new Error();
+  custom = stored;
+} catch {
+  storageError = true;
+}
+let deck = makeDeck(Math.random, custom);
 const select = selector => document.querySelector(selector);
 const icons = {
   'Mix it up': 'M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3',
@@ -246,7 +371,29 @@ const icons = {
   'Deeper': 'M20 15A10 10 0 0 1 9 3a9 9 0 1 0 11 12ZM17 4v6m-3-3h6'
 };
 const buttons = new Map();
+const extras = document.querySelectorAll('.extras button');
+const reveal = select('#reveal');
+let options;
+
+function toggleExtra(active) {
+  for (const button of extras) {
+    button.setAttribute('aria-expanded', button === active);
+  }
+  reveal.replaceChildren();
+  if (!active) return;
+  const [title, message] = options[active.id];
+  const heading = document.createElement('strong');
+  heading.textContent = title;
+  reveal.append(heading, message);
+}
+
+for (const button of extras) {
+  button.onclick = () => toggleExtra(button.getAttribute('aria-expanded') === 'true' ? null : button);
+}
+
 function show(card) {
+  options = cardExtras(card.group);
+  toggleExtra(null);
   select('#category').textContent = card.group;
   select('h1').textContent = card.prompt;
   select('#back').disabled = !deck.canGoBack;
@@ -279,5 +426,99 @@ select('#help').onclick = () => select('dialog').showModal();
 select('#next').onclick = () => show(deck.next());
 select('#back').onclick = () => show(deck.back());
 buttons.get('Mix it up').click();
+
+const editor = select('#editor');
+const input = select('#prompt');
+const category = select('#group');
+const notice = select('#notice');
+const saved = select('#saved');
+let editing = -1;
+for (const label of Object.keys(groups)) category.add(new Option(label, label));
+
+function resetForm() {
+  editing = -1;
+  input.value = '';
+  input.setCustomValidity('');
+  select('#save').textContent = 'Add question';
+  select('#cancelEdit').hidden = true;
+}
+
+function updateQuestions(next, message, removedIndex = -1) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(next));
+  } catch {
+    notice.textContent = 'Couldn’t save changes. Check browser storage settings and available space.';
+    return;
+  }
+  custom = next;
+  deck = makeDeck(Math.random, custom);
+  select('nav [aria-pressed="true"]').click();
+  if (removedIndex === -1 || editing === removedIndex) resetForm();
+  else if (editing > removedIndex) editing--;
+  renderSaved();
+  notice.textContent = message;
+  select('#save').focus();
+}
+
+function renderSaved() {
+  saved.replaceChildren();
+  custom.forEach(({prompt, group}, index) => {
+    const item = document.createElement('li');
+    const tag = document.createElement('strong');
+    tag.textContent = group;
+    const edit = document.createElement('button');
+    edit.textContent = 'Edit';
+    edit.setAttribute('aria-label', 'Edit ' + prompt);
+    edit.onclick = () => {
+      editing = index;
+      input.value = prompt;
+      input.setCustomValidity('');
+      category.value = group;
+      select('#save').textContent = 'Save changes';
+      select('#cancelEdit').hidden = false;
+      notice.textContent = '';
+      input.focus();
+    };
+    const remove = document.createElement('button');
+    remove.textContent = 'Remove';
+    remove.setAttribute('aria-label', 'Remove ' + prompt);
+    remove.onclick = () => {
+      if (confirm('Remove this question from this browser?\n\n' + prompt)) {
+        updateQuestions(custom.filter((_, i) => i !== index), 'Question removed.', index);
+      }
+    };
+    item.append(tag, prompt, document.createElement('br'), edit, remove);
+    saved.append(item);
+  });
+  if (!custom.length) saved.textContent = 'No questions added yet.';
+}
+
+select('#mine').onclick = () => {
+  resetForm();
+  category.value = select('#category').textContent;
+  notice.textContent = storageError ? 'Saved questions unavailable. Check browser storage and reload.' : '';
+  select('#save').disabled = storageError;
+  renderSaved();
+  editor.showModal();
+  editor.scrollTop = 0;
+};
+select('#closeEditor').onclick = () => editor.close();
+select('#cancelEdit').onclick = () => {
+  resetForm();
+  input.focus();
+};
+input.oninput = () => input.setCustomValidity('');
+select('#questionForm').onsubmit = event => {
+  event.preventDefault();
+  const card = {group: category.value, prompt: input.value.trim()};
+  if (!validQuestion(card)) {
+    input.setCustomValidity('Enter a question of up to 160 characters.');
+    input.reportValidity();
+    return;
+  }
+  const next = [...custom];
+  next[editing < 0 ? next.length : editing] = card;
+  updateQuestions(next, editing < 0 ? 'Question added to ' + card.group + '.' : 'Changes saved.');
+};
 </script>
 </html>
