@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chatter — Conversation cards</title>
+<link rel="icon" href="data:,">
+<style>* {box-sizing:border-box}
+:root {--ink:#24211f; --paper:#fffaf0; color:var(--ink); background:var(--paper); font:16px Arial,sans-serif}
+body {margin:0}
+header,.brand,button,nav,.controls {display:flex;align-items:center}
+header {justify-content:space-between;padding:28px 5%}
+.brand {font-size:32px;font-weight:1000;letter-spacing:-2px;gap:9px}
+svg {width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.brand svg {width:49px;stroke-width:2.6}
+button {cursor:pointer;justify-content:center;gap:8px;font: bold 15px Arial,sans-serif;color:inherit;background:transparent;border:1.6px solid;border-radius:99px;padding:12px 18px;transition:transform .15s}
+button:hover:enabled {transform:translateY(-2px)}
+button:active:enabled {transform:translateY(1px)}
+button:focus-visible {outline:3px solid #5164ce;outline-offset:4px}
+#help {border:none;padding:10px 0}
+main {text-align:center;padding:clamp(20px,6vh,84px) 0 25px}
+nav,.controls {justify-content:center;gap:10px;flex-wrap:wrap}
+nav {padding:0 12px}
+nav button {font-size:14px;padding:11px 15px}
+nav button[aria-pressed=true],#next,dialog button {background:var(--ink);color:white;border-color:var(--ink)}
+.stack {position:relative;isolation:isolate;width:min(760px,88%);margin:44px auto 53px}
+.stack:before,.stack:after,article,dialog {border:2.5px solid var(--ink);border-radius:32px}
+.stack:before,.stack:after {content:'';position:absolute;inset:0;z-index:-2;background:#ffbd85;transform:rotate(-3deg) translateY(5px)}
+.stack:after {background:#acdcca;transform:rotate(2.6deg) translateY(5px);z-index:-1}
+article {position:relative;background:#d6c6ff;overflow:hidden;min-height:clamp(360px,46vh,470px);display:grid;place-items:center;padding:84px 7% 146px}
+#category {position:absolute;top:39px;display:flex;align-items:center;gap:13px;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+#category:before,#category:after {content:"✦";font-size:18px}
+h1 {font:bold clamp(32px,4vw,50px)/1.09 Georgia,serif;letter-spacing:-.045em;text-wrap:balance;margin:0}
+.friends {position:absolute;bottom:-1px;left:0;width:100%;stroke-width:3.2}
+.face {stroke-width:5}
+.controls {gap:14px}
+.controls button {height:60px;font-size:18px}
+.controls svg {width:24px}
+#next {width:218px;gap:24px}
+#back {width:60px;padding:0;border-width:2px}
+#back:disabled {opacity:.4;cursor:default}
+p {line-height:1.55}
+main p {color:#645e57;font-size:15px;margin:18px 0 0}
+dialog {background:var(--paper);color:inherit;width:min(430px,92vw);padding:30px}
+dialog::backdrop {background:#24193666}
+h2 {margin:0;font: bold 32px Georgia,serif}
+@media(max-width:850px){
+  nav {max-width:550px;margin:auto;gap:7px}
+  nav button {font-size:13px;gap:5px;padding:10px}
+  nav svg {width:16px}
+  header {padding:18px 5%}
+  .brand {font-size:26px}
+  .brand svg {width:40px}
+  #help {font-size:13px}
+  main {padding-top:16px}
+  .stack {margin:32px auto 39px}
+  article {min-height:clamp(316px,45svh,405px);padding:72px 6% 16vw}
+  #category {top:26px;font-size:11px}
+  h1 {font-size:clamp(27px,7.6vw,42px)}
+}
+@media(max-width:540px){
+  nav {max-width:410px;padding:0 4px}
+  nav button {font-size:12px;padding:11px 8px}
+  article {padding-bottom:max(72px,17vw)}
+  .friends {width:100%;left:0}
+  .controls button {height:54px}
+  #back {width:54px}
+  #next {width:195px}
+  main p {font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){button {transition:none}}
+@media(min-width:851px) and (max-height:800px){
+  header {padding-block:18px}
+  main {padding-top:20px}
+  .stack {margin-block:38px 44px}
+  h1 {font-size:clamp(35px,4vw,44px)}
+}
+</style>
+<header>
+  <div class="brand"><svg viewBox="0 0 54 46" aria-hidden="true">
+    <path fill="#ffc857" d="M30 13Q54 11 51 30Q50 36 46 37L48 44L37 40Q17 41 18 25Z"/>
+    <path fill="#ff886c" d="M8 29C-6 15 7 1 21 2C45 1 46 34 18 33L6 39Z"/>
+    <path d="M14 14v3m12-3v3m-10 5q4 5 8 0"/>
+  </svg>Chatter</div>
+  <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3v.1"/></svg>How to play</button>
+</header>
+<main>
+  <nav aria-label="Question category"></nav>
+  <div class="stack">
+    <article aria-live="polite" aria-atomic="true">
+      <div id="category"></div>
+      <h1></h1>
+      <svg class="friends" viewBox="0 0 760 150" aria-hidden="true">
+        <g transform="translate(74 137) rotate(-15)">
+          <path id="sun" fill="#ffcf47"/>
+          <path class="face" d="M-13-33v10m33-10v10m-27 9q12 18 24 0"/>
+          <path fill="#ff936a" stroke="none" d="M-40-14a10 6 0 1 0 20 0a10 6 0 1 0-20 0M29-14a10 6 0 1 0 20 0a10 6 0 1 0-20 0"/>
+        </g>
+        <g transform="translate(689 138) rotate(14)">
+          <path fill="#ff99b2" d="M-95 30Q-112-29-71-34C-99-81-41-107-25-69C-16-125 47-101 33-64C86-99 113-29 72-21Q104 3 90 30V70H-95Z"/>
+          <path class="face" d="M-32-37v10M2-37v10m-27 9q10 16 22 0"/>
+          <path stroke="#e4577b" stroke-width="5" d="M-51-18h9m54 0h9"/>
+        </g>
+        <path fill="#fff9e9" d="M192 58q2 22 18 24q-16 2-18 24q-2-22-18-24q16-2 18-24ZM551 88q2 15 14 17q-12 2-14 17q-2-15-14-17q12-2 14-17Z"/>
+        <path d="M141 35l9-15m2 27 17-6m424 10-11-14m20 6-2-16"/>
+      </svg>
+    </article>
+  </div>
+  <div class="controls">
+    <button id="back" aria-label="Previous question"><svg viewBox="0 0 24 24"><path d="M4 12h16M11 5l-7 7 7 7"/></svg></button>
+    <button id="next">Next card <svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+  </div>
+  <p>Answer out loud. Skip any card, anytime.</p>
+</main>
+<dialog aria-labelledby="instructions">
+  <h2 id="instructions">How to play</h2>
+  <p>Read the card aloud. Anyone can answer, ask a follow-up, or just listen. Pass the device along whenever you like.</p>
+  <p>Use <b>Next card</b> to draw or skip. The back arrow revisits earlier cards in this deck.</p>
+  <p><b>Mix it up</b> shuffles the first four categories. Pick <b>Deeper</b> only if everyone feels up for it.</p>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
+<script>const groups = {
+  'Light & fun': [
+    'What’s a small thing that made you smile this week?',
+    'What would be your theme song today, and when would it start playing?',
+    'What’s your go-to comfort food, and who makes it best?',
+    'What hobby would you love to try for an afternoon?',
+    'What’s a movie or show you’d happily watch again with a friend?',
+    'What’s your favorite time of day, and what makes it yours?',
+    'Which emoji do you use the most, and what does it mean to you?',
+    'What’s your favorite drink on a chilly day?',
+    'What snack would you put in charge of cheering up a rainy picnic?',
+    'What’s the silliest thing you take very seriously?',
+    'What tiny everyday task deserves a victory dance?',
+    'What smell makes you stop and take a second sniff?'
+  ],
+  'Stories': [
+    'What sound takes you straight back to a day you remember well?',
+    'What ordinary object would you keep to remember this part of your life?',
+    'What’s a funny thing that happened on a trip, even a short one?',
+    'What’s something you’re surprisingly good at? How did you find out?',
+    'What’s something you used to dislike but enjoy now?',
+    'What’s a habit you picked up from someone else?',
+    'What little treat makes an ordinary day feel special?',
+    'What skill would you love to master overnight, and how would you use it?',
+    'What’s a piece of advice you’ve actually used?',
+    'What’s something you felt proud of recently, big or small?',
+    'When did getting lost lead you somewhere interesting?',
+    'What’s the story behind a nickname you’ve heard or given?',
+    'What’s a funny misunderstanding you can laugh about now?',
+    'What’s a game you used to play, and what were the house rules?'
+  ],
+  'Meaningful': [
+    'What’s a dream you’d still enjoy chasing even if it took years?',
+    'What do you learn about yourself when you teach someone something?',
+    'What does a perfect day off look like for you?',
+    'What’s something you’re looking forward to right now?',
+    'What helps you recharge after a long week?',
+    'Who taught you something you still use today?',
+    'What’s something that always puts you in a good mood?',
+    'What’s one thing you learned this year that surprised you?',
+    'What makes a place feel like home to you?',
+    'What’s a simple thing you’re grateful for today?',
+    'What’s a small way someone made you feel welcome?',
+    'What’s a tradition you’d love to start with friends?',
+    'What do you wish people noticed more often?',
+    'When did someone last make a boring task fun for you?'
+  ],
+  'Imagination': [
+    'Which fictional character would you invite to dinner, and what would you serve?',
+    'How would you spend a year with nothing on your calendar?',
+    'What would the first day of your dream vacation look like?',
+    'Where would you live for a year, and what would you explore first?',
+    'What might surprise people in a museum all about you?',
+    'What could you give a five-minute talk about with no warning?',
+    'If your shoes could talk, what story would they tell?',
+    'What would you sell at a shop that only opens at midnight?',
+    'If you could invent a holiday, how would we celebrate it?',
+    'What would your pet dragon be terrible at?',
+    'If clouds had flavors, what would a thunderstorm taste like?',
+    'What new room would you add to every library?'
+  ],
+  'Deeper': [
+    'What part of your younger self would you like to bring along into the future?',
+    'When have you surprised yourself by doing what felt right?',
+    'What’s an experience that changed how you see the world?',
+    'What’s something you’re trying to get better at, at your own pace?',
+    'What do you value most in a friendship?',
+    'When do you feel most like yourself?',
+    'What’s something you’ve changed your mind about, and why?',
+    'What’s one thing you hope people remember about time spent with you?',
+    'What does being brave look like on an ordinary day?',
+    'What’s a kindness you’d like to pass along?',
+    'What’s something you’ve learned to be patient with?',
+    'What question would you love to ask your future self?'
+  ]
+};
+
+const cards = Object.entries(groups).flatMap(([group, prompts]) =>
+  prompts.map(prompt => ({group, prompt})));
+
+function makeDeck(random = Math.random) {
+  let mode;
+  let remaining = [];
+  let history = [];
+  let position = -1;
+
+  function next(category = mode ?? 'Mix it up') {
+    const previous = history[position];
+    if (category !== mode) {
+      mode = category;
+      history = [];
+      remaining = [];
+      position = -1;
+    }
+    if (position + 1 < history.length) return history[++position];
+    if (!remaining.length) {
+      remaining = cards.filter(card => mode === 'Mix it up'
+        ? card.group !== 'Deeper' : card.group === mode);
+      // Keep the last prompt out of the first draw after a shuffle or filter change.
+      const index = remaining.indexOf(previous);
+      if (index >= 0) remaining.push(...remaining.splice(index, 1));
+    }
+    const count = remaining.length - Number(remaining.at(-1) === previous);
+    const [card] = remaining.splice(Math.floor(random() * count), 1);
+    history.push(card);
+    position++;
+    return card;
+  }
+  return {
+    next,
+    get canGoBack() { return position > 0; },
+    back() { return history[position > 0 ? --position : position]; }
+  };
+}
+
+if (typeof module !== 'undefined') module.exports = {cards, makeDeck};
+</script>
+<script>const deck = makeDeck();
+const select = selector => document.querySelector(selector);
+const icons = {
+  'Mix it up': 'M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3',
+  'Light & fun': 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 10V9m8 1V9m-8 5q4 6 8 0',
+  'Stories': 'M5 17C-4 6 10-1 18 5s2 17-9 14l-6 2Z M8 11h.1m4 0h.1m4 0h.1',
+  'Meaningful': 'M12 21C-10 6 9-2 12 7C15-2 34 6 12 21Z',
+  'Imagination': 'M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2v6m-3-3h6',
+  'Deeper': 'M20 15A10 10 0 0 1 9 3a9 9 0 1 0 11 12ZM17 4v6m-3-3h6'
+};
+const buttons = new Map();
+function show(card) {
+  select('#category').textContent = card.group;
+  select('h1').textContent = card.prompt;
+  select('#back').disabled = !deck.canGoBack;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    select('article').animate([
+      {transform:'translate(8px,-8px) rotate(2deg)', opacity:.7},
+      {transform:'none', opacity:1}
+    ], {duration:260, easing:'ease-out'});
+  }
+}
+
+for (const [label, path] of Object.entries(icons)) {
+  const button = document.createElement('button');
+  button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg>';
+  button.append(label);
+  buttons.set(label, button);
+  select('nav').append(button);
+  button.onclick = () => {
+    for (const item of buttons.values()) item.setAttribute('aria-pressed', item === button);
+    show(deck.next(label));
+  };
+}
+
+select('#sun').setAttribute('d', Array.from({length: 26}, (_, i) => {
+  const angle = i * Math.PI / 13;
+  const radius = i % 2 ? 78 : 109;
+  return (i ? 'L' : 'M') + radius * Math.cos(angle) + ' ' + radius * Math.sin(angle);
+}).join('') + 'Z');
+select('#help').onclick = () => select('dialog').showModal();
+select('#next').onclick = () => show(deck.next());
+select('#back').onclick = () => show(deck.back());
+buttons.get('Mix it up').click();
+</script>
+</html>
