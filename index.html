@@ -185,6 +185,56 @@ nav button {min-height:44px}
 #optIn button {min-height:46px;flex:auto}
 #decline {background:transparent;color:inherit}
 #agree {background:#ffc5cc;color:inherit}
+
+.tools,.feedback,#mixModes,#themes,#moods,#browse nav {display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tools button,.feedback button,#browse button {min-height:44px;padding:9px 14px;font-size:14px}
+#explore {background:#d6c6ff}
+#today {background:#ffda67}
+#library {background:#ffccd5}
+#activeMode:not(:empty) {margin:14px auto -16px;font-weight:bold}
+.feedback {margin-top:14px;gap:0}
+.feedback button,#reveal button {border:0}
+.feedback button[aria-pressed=true] {background:#ffccd5}
+#reveal button {margin:auto;min-height:44px;text-decoration:underline}
+#note {font-size:14px;line-height:1.5}
+#browse,#daily,#shelf {width:min(560px,94vw);padding:clamp(16px,4vw,28px);max-height:90dvh}
+#browse button,#shelf button,#daily [data-close] {background:var(--paper);color:inherit}
+#browse button[aria-pressed=true] {background:var(--ink);color:white}
+#browse h3,#savedList h3 {margin:22px 0 10px;font-size:16px}
+#browse #mixModes,#browse #themes,#browse #moods,#browse nav {justify-content:flex-start;margin:0;padding:0}
+#browse [data-close],#shelf [data-close],#daily [data-close] {min-width:44px;min-height:44px;font-size:22px;padding:4px}
+.activitySetting {display:flex;align-items:center;gap:8px;margin:12px 0;font-size:15px;min-height:44px}
+#surprises {width:20px;height:20px;accent-color:var(--ink)}
+#browse small {margin-top:20px}
+#daily {background:#ffdf82}
+#dayPrompt {font:bold 28px/1.15 Georgia,serif}
+#savedList div {border-top:1px solid #ccb;padding:12px 0;overflow-wrap:anywhere;line-height:1.45}
+#savedList button {display:inline-flex;margin:6px;min-height:44px}
+#shareNote {margin-top:10px}
+@media(max-width:600px){
+ .tools,.feedback {gap:4px}
+ .tools button,.feedback button {padding:8px;font-size:13px}
+ #activeMode:not(:empty) {margin:10px auto -7px;font-size:14px}
+ #browse h2,#daily h2,#shelf h2 {font-size:24px}
+ #browse button {padding:8px 12px}
+ #category {text-align:center;letter-spacing:1px}
+}
+/* Leave space for the illustrated corners when the extra buttons are absent. */
+article:has(.extras[hidden]) {padding-bottom:clamp(80px,17vw,147px)}
+#reveal span {display:block}
+#activeMode {font-size:14px}
+#browse .row,#shelf .row {position:sticky;top:0;background:var(--paper);z-index:1}
+@media(min-width:851px) and (max-height:900px){
+ body[data-deck] header {padding-block:14px}
+ .deckBar {margin-bottom:12px}
+ .stack {margin-block:36px 38px}
+ .feedback {margin-top:8px}
+}
+article:has(.extras [aria-expanded=true]) {padding-bottom:clamp(72px,16vw,142px)}
+#reveal > div {margin-top:16px;padding:12px 16px;border-radius:18px;background:#ffffff80}
+#reveal strong {margin:0 0 4px}
+#reveal #angle {padding:6px;margin-bottom:-6px}
+#twistPanel strong:before {content:"Twist · "}
 </style>
 <header>
   <div class="brand"><svg viewBox="0 0 54 46" aria-hidden="true">
@@ -196,22 +246,22 @@ nav button {min-height:44px}
   <button id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3v.1"/></svg><span>How to play</span></button>
 </header>
 <section id="home" aria-labelledby="welcome">
-  <p>Less small talk. More real connection.</p>
+  <p>Same people. New conversations.</p>
   <h1 id="welcome">Who’s playing?</h1>
   <div id="choices">
     <button data-kind="friends">
       <svg viewBox="0 0 120 100" aria-hidden="true"><use href="#buddies"/></svg>
-      <span>Friends &amp; Family<small>Everyone · 150 cards</small></span>
+      <span>Friends &amp; Family<small>Everyone · 450 cards</small></span>
       <b aria-hidden="true">→</b>
     </button>
     <button data-kind="couples">
       <svg viewBox="0 0 120 100" aria-hidden="true"><path fill="#ff808c" d="M60 93C-52 26 46-20 60 30C81-20 169 28 60 93Z"/><use href="#smile" x="60" y="47"/><path d="M7 12l7 7m-12 6 8 1m100 34 7 4m-13 3 3 8"/></svg>
-      <span>Just Us<small>Couples · 40 cards</small></span>
+      <span>Just Us<small>Couples · 280 cards</small></span>
       <b aria-hidden="true">→</b>
     </button>
     <button data-kind="family">
       <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M53 95V42M52 81Q29 85 20 66Q42 63 52 81M54 88Q78 90 88 72Q69 69 54 88" fill="#60c594"/><path fill="#fffaf0" d="M34 21C32-6 75-4 72 22C106 9 104 58 78 51C85 79 47 84 47 59C24 82 4 48 27 41C6 33 18 10 34 21Z"/><circle cx="52" cy="37" r="20" fill="#ffcf47"/><use href="#smile" transform="translate(52 35) scale(.68)"/><path d="M100 71v24"/><circle cx="100" cy="64" r="17" fill="#ff99b2"/><use href="#smile" transform="translate(100 62) scale(.55)"/></svg>
-      <span>Growing Together<small>Parents &amp; kids · 60 cards</small></span>
+      <span>Growing Together<small>Parents &amp; kids · 270 cards</small></span>
       <b aria-hidden="true">→</b>
     </button>
   </div>
@@ -238,21 +288,33 @@ nav button {min-height:44px}
       <option value="3">Adult children</option>
     </select>
   </div>
-  <nav aria-label="Question category"></nav>
+  <div class="tools">
+    <button id="explore" aria-haspopup="dialog">☷ Explore</button>
+    <button id="today" aria-haspopup="dialog">☀ Daily</button>
+    <button id="library" aria-haspopup="dialog">♡ Saved</button>
+  </div>
+  <div id="activeMode" aria-live="polite"></div>
   <div class="stack">
     <article>
       <div class="question" aria-live="polite" aria-atomic="true">
       <div id="category"></div>
       <h1></h1>
       </div>
-      <div id="reveal" role="status" aria-atomic="true"></div>
       <div class="extras">
-        <button id="twist" aria-expanded="false" aria-controls="reveal" aria-description="Before answering, reveal a playful way to take turns.">
+        <button id="twist" aria-expanded="false" aria-controls="twistPanel" aria-description="Before answering, reveal a playful way to take turns.">
           <svg aria-hidden="true" viewBox="0 0 24 24"><g transform="rotate(-12 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3.5" d="M8 8h.1M16 16h.1M12 12h.1"/></g></svg>Twist
         </button>
-        <button id="spark" aria-expanded="false" aria-controls="reveal" aria-description="After answering, reveal a follow-up question.">
+        <button id="spark" aria-expanded="false" aria-controls="sparkPanel" aria-description="After answering, reveal a follow-up question.">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2v6m-3-3h6"/></svg>Story spark
         </button>
+      </div>
+      <div id="reveal">
+        <div id="twistPanel" hidden><strong></strong><span></span></div>
+        <div id="sparkPanel" hidden>
+          <strong>Story spark</strong>
+          <span aria-live="polite"></span>
+          <button id="angle">Another angle ↻</button>
+        </div>
       </div>
       <svg class="friends" viewBox="0 0 760 150" aria-hidden="true">
         <g transform="translate(74 137) rotate(-15)">
@@ -274,14 +336,22 @@ nav button {min-height:44px}
     <button id="back" aria-label="Previous question"><svg viewBox="0 0 24 24"><path d="M4 12h16M11 5l-7 7 7 7"/></svg></button>
     <button id="next">Next card <svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
   </div>
+  <div class="feedback">
+    <button id="love" aria-pressed="false">♡ Save</button>
+    <button id="later">↻ Ask in 90 days</button>
+    <button id="hideCard">Hide</button>
+  </div>
+  <div role="status" id="note"></div>
   <p>Answer out loud. Skip any card, anytime.<br>Try a Twist before answering or a Story spark after.</p>
 </main>
 <dialog aria-labelledby="instructions">
   <h2 id="instructions">How to play</h2>
   <p>Read the card aloud. Anyone can answer, ask a follow-up, or just listen. Pass the device along whenever you like.</p>
-  <p>Try a <b>Twist</b> before answering, or a <b>Story spark</b> afterward. Tap again to hide it. Both are optional.</p>
+  <p>Try a <b>Twist</b> before answering, or a <b>Story spark</b> afterward. Keep both open or tap either one again to hide it. Both are optional.</p>
   <p>Use <b>Next card</b> to draw or skip. The back arrow revisits earlier cards in this deck.</p>
   <p><b>Mix it up</b> keeps Deeper and Intimacy separate. Choose those categories only if everyone wants to. In Turn the tables, kids interview their parents.</p>
+  <p>Explore moods, topics and packs. Pick What if for fresh combinations. A surprise activity comes up every fifth turn in Mix it up. Saving a card gives its topic a small boost. Switch activities off in Explore.</p>
+  <p>Saved holds favorites, hidden cards and cards set aside for 90 days in this browser. Anyone sharing this browser can access them.</p>
   <button id="gotIt">Got it</button>
 </dialog>
 <dialog id="optIn" aria-labelledby="intimacyTitle" aria-describedby="intimacyInfo">
@@ -313,6 +383,428 @@ nav button {min-height:44px}
   <h3>Saved questions</h3>
   <ul id="saved"></ul>
 </dialog>
+<dialog id="browse" aria-labelledby="browseTitle">
+  <div class="row"><h2 id="browseTitle">Explore</h2><button data-close aria-label="Close Explore">×</button></div>
+  <label class="activitySetting"><input type="checkbox" id="surprises" checked> Surprise activities in Mix it up</label>
+  <div id="mixModes"></div>
+  <h3>Choose a mood</h3><div id="moods"></div>
+  <h3>Topics</h3><nav aria-label="Question category"></nav>
+  <h3>Conversation packs</h3><div id="themes"></div>
+  <small>Intimacy and Deeper stay out of Mix it up and Daily.</small>
+</dialog>
+<dialog id="daily" aria-labelledby="dayTitle">
+  <div class="row"><h2 id="dayTitle">Question of the day</h2><button data-close aria-label="Close daily card">×</button></div>
+  <p id="dayPrompt"></p>
+  <p id="dayBonus"></p>
+  <button id="share">Share question</button>
+  <div id="shareNote" role="status"></div>
+</dialog>
+<dialog id="shelf" aria-labelledby="shelfTitle">
+  <div class="row"><h2 id="shelfTitle">Your cards</h2><button data-close aria-label="Close saved cards">×</button></div>
+  <p>Stored in this browser for this deck and age setting. Open Intimacy or Deeper first to see those cards.</p>
+  <div id="savedList"></div>
+</dialog>
+<script>// Each pack contains 30 individually written questions. Activities and the
+// on-demand combinations are separate from this collection.
+const packs = [];
+function pack(kind, name, group, mood, follow, text, ages = '0123') {
+  const prompts = text.trim().split(/[|\n]/).map(s => s.trim() + '?');
+  packs.push({kind, name, group, mood, follow, ages, prompts});
+}
+
+pack('friends','Road trip','Light & fun','Keep it casual','Where would you pull over for a closer look?',`
+Who gets the first turn with the playlist and why|What’s your essential road snack|Which roadside sign would make you insist we stop|Where would you take the scenic route|What’s your favorite window seat view|What belongs in a travel journal
+What town name would you visit out of curiosity|What’s the best thing to do at a rest stop|Which souvenir actually gets used|What’s a sound you associate with a long journey|What makes a great travel buddy|How do you pick a place to eat on the road
+Which landscape makes you feel small|What’s worth waking up before dawn to see|How would you entertain a car full of sleepy people|Where would you want to cross a border on foot|Which route would you travel by train instead|What does your dream camper have inside
+What’s your favorite way to count down the miles|Which local specialty would you drive hours to try|What do you pack that surprises people|How would you spend a day stranded in a tiny town|What’s your favorite kind of weather to travel in|What belongs on a postcard from today
+Where would you go on a tank of gas|What’s an odd attraction you’d pay to see|Which fictional vehicle would you borrow|How do you spot a good picnic stop|What makes a place worth a return trip|What’s the best part of arriving back home
+`)
+
+pack('friends','Dinner party','Light & fun','Keep it casual','Who else would you invite to the table?',`
+What dish instantly starts a conversation|Who would you trust to order for everyone|What’s the best bread for sharing|What food do you eat in a very particular way|Which dessert would you happily eat first|What makes a table feel festive
+What recipe have you made your own|What’s the most surprising thing you’ve tasted|Which food deserves its own festival|What’s your favorite job in a busy kitchen|What’s a smell that means dinner is nearly ready|What’s your favorite way to use leftovers
+What ingredient would you bring to a mystery cookout|What makes a great toast|Which dish is worth washing a dozen pans for|Who taught you a kitchen trick you still use|What’s the most underrated pizza topping|What would you put on a midnight menu
+What would you serve at a one-color dinner|Which food tastes completely different fresh|What would you put in a picnic for two|Which spice would you take to a new planet|What’s a food you learned to pronounce the hard way|What’s your favorite thing to eat with your hands
+What makes you linger at the table|What would you cook for a guest from the future|What’s your best shortcut for feeding a crowd|What question would you put on a place card|Which drink pairs best with good news|What meal would you name after yourself
+`)
+
+pack('friends','Unpopular opinions','Light & fun','Make me laugh','What would it take to change your vote?',`
+Which vegetable has the worst publicist|What movie villain had a reasonable point|Which sport needs more costumes|What popular smell deserves a warning label|What’s the most dramatic pasta shape|What should never go in a sandwich
+What would you ban from group chats for a day|Which animal gets too much credit for being cute|What’s the most suspicious soup|Which fashion trend deserves a second chance|What’s an activity that’s better done badly|What should replace the handshake
+What food is secretly a dessert|Which season needs a shorter shift|What’s the least convincing superhero disguise|What’s the most overrated way to relax|Which household object thinks it’s fancy|What’s the worst possible breakfast cereal prize
+Which letter is working too hard|What sound should replace the doorbell|What should be an Olympic event but isn’t|What’s a silly hill you’d defend in a debate|Which fruit is too much work|What’s a terrible name for a pet that somehow works
+What’s the wrong way to load a backpack|Which fairy tale needs a new ending|What would you replace birthday candles with|Which song should play when someone arrives late|What’s a ridiculous reason to give a standing ovation|Which ice cream flavor would you retire
+`)
+
+pack('friends','Childhood memories','Stories','Bring us closer','What tiny detail brings that scene back?',`
+What did the best hiding spot look like|Which toy went everywhere with you|What did you save up for first|Which book had the most worn pages|What was your idea of a fancy outing|Who had the best snacks after school
+What did you think lived under the bed|What’s a rule you invented for a game|What did you build with blankets|What did you call something before you knew its name|Which playground trick took practice|What was your favorite thing to draw
+Who made even errands feel exciting|What did you do on a day when plans got rained out|What made you feel very grown up|What did you imagine doing after bedtime|Which costume made you feel powerful|What did you like to trade
+Which small treasure did you keep in a box|What’s the first joke you remember telling|Which sound meant playtime was over|What did you love about visiting someone else’s home|What was the hardest part of learning to ride or skate|Which imaginary creature felt real
+What’s a school project you still remember|What did you like to take apart|How did you make a new kid feel included|Which adult had a surprising hobby|What kind of mess was worth making|What would you put in a scrapbook of your earliest adventures
+`)
+
+pack('friends','Moral dilemmas','Meaningful','Make me think','Whose point of view might change your answer?',`
+When is it kind to keep a surprise secret|How would you divide the last slice among three people|What should you do with money found in a library book|When should a team bend its own rule|How would you choose a winner if everyone helped|What makes a trade fair
+When should a promise be reconsidered|How should friends decide who gets the best seat|What would you do if a friend got credit for your idea|How much should effort count in a contest|When is giving a hint unfair|What would you do if a shop gave you extra change
+How would you tell a friend their joke hurt someone|When does helping become taking over|How should a town use its last empty lot|Who should decide what happens to a shared keepsake|When is it fair to get a head start|How would you respond to an unfair team vote
+What do we owe people we’ll never meet|When should you speak for someone else|How could you make a competition kinder|When does a gift feel like an obligation|What makes a second chance worthwhile|How do you balance honesty with kindness about a bad performance
+What’s a fair way to share a noisy space|When should a leader go last|What would you do if a rival needed your spare equipment|Who should clean up a mess left by a stranger|How do you choose between two good causes|When is losing the better outcome
+`)
+
+pack('friends','Desert island','Imagination','Make me laugh','What’s the first thing that could go sideways?',`
+What would you name our island nation|Which celebrity chef would struggle here|What would we use for money|How would you start a coconut delivery service|What would our national anthem be about|What would you write in a message in a bottle
+What’s your strategy for befriending a crab|Which luxury item would be hilariously useless|What would we do for a talent night|What would you put on the island flag|How would you get a parrot to remember your name|What would your treehouse neighbors complain about
+What island animal would be a terrible mayor|How would we know it was the weekend|What would be the prize for finding fresh water|What could we build from a hundred flip-flops|Which job would you invent for yourself|What would you put in a beach museum
+How would you convince a passing ship to stop|What would a pirate give us a bad review for|Which fruit would you trust as a compass|What would you do with a washed-up piano|What would we call the local newspaper|How would we host a sandcastle wedding
+What would you teach a dolphin to deliver|What would you hide in a treasure chest|Which party game could we play with sticks|How would you design a hammock for six|What would you miss about island life after rescue|How would the movie of our escape end
+`)
+
+pack('friends','Holiday gatherings','Stories','Keep it casual','How would you put your own spin on that tradition?',`
+What’s the first sign a celebration is coming|Who tells the best holiday stories|Which decoration has a story behind it|What’s the funniest gift wrapping you’ve seen|What would your ideal parade include|Which celebration deserves a day off afterward
+What do you like to do while everyone else cooks|What’s a dish that vanishes first|What’s the best homemade gift you’ve seen|Which holiday sound makes you nostalgic|What’s a favorite tradition borrowed from a friend|Who takes the best group photos
+What’s the most memorable seat at a gathering|What do you look forward to after guests leave|How would you celebrate in the opposite season|What’s your favorite excuse to dress up|Which part of a celebration would you simplify|What do you do with old greeting cards
+What’s the best way to welcome a new guest|What’s a holiday mishap that became a story|What would you include in a neighborhood celebration|What’s a favorite memory involving lights|What’s your favorite way to mark the longest day of the year|What’s a gift that arrived at just the right time
+How would you make a celebration pet-friendly|What’s your ideal number of people for a feast|What activity gets every generation involved|What would you put in a festive care package|Which celebration would you like to experience abroad|What’s the best way to say goodbye to a houseful of guests
+`)
+
+pack('friends','Midnight musings','Deeper','Late night talks','When did you first start wondering about that?',`
+What do you miss about a place that no longer exists|Which decision taught you the most about yourself|What part of your life feels like a beginning|When do you feel grateful for uncertainty|What’s a boundary you’re glad you learned to set|What does rest mean when there’s still work to do
+What have you learned from a long silence|What are you learning to forgive yourself for|What makes a place hard to leave|How do you recognize the end of a chapter|What’s a risk you’re glad you didn’t take|What do you find easier to say in writing
+What do you wish you’d asked someone sooner|What does belonging feel like in your body|Which fear has grown smaller with time|What do you find beautiful about imperfection|How has your idea of a good life shifted|What do you hope to understand a year from now
+Which version of yourself do old friends remember|What’s a thought you return to on quiet walks|What have you learned from being a beginner again|When has saying no made room for something good|What makes you feel at peace with a decision|What’s a value you inherited and chose to keep
+What’s the difference between solitude and feeling alone for you|What possibility gives you hope on hard days|What do you want to be more honest with yourself about|What does it mean to let someone know you well|What would you try without the pressure to explain it|When have you felt most awake to the world
+`)
+
+pack('friends','New beginnings','Meaningful','Make me think','What would a tiny first step look like?',`
+What do you want to do for the first time this year|What would you leave off your next calendar|Which habit would you build with a buddy|What would you put on a list of things to stop rushing|Which room would you redesign around a new interest|What would you like to grow from seed
+How would you spend a month without buying anything new|What skill could you practice for five minutes a day|What would you make easier for a newcomer|What’s the best way to begin a difficult book|What could you do with a blank wall|Which idea would you test for a week
+What would you change about the first hour of your day|What do you enjoy about starting over|What’s one thing you’d like to repair instead of replace|Which invitation would you like to send|What would you name the next year of your life|What do you wish came with a beginner’s guide
+What kind of club would you start|How would you introduce yourself without mentioning work or school|What would you change if you moved just one street away|What makes a goal feel like your own|How would you celebrate a small start|What’s a sign you’re ready for a change
+What would you try on a free Saturday morning|Which local mystery would you investigate|What’s the first thing you’d do in a new city|What could you learn from a person half your age|How would you turn a mistake into an experiment|What would you put on a fresh page tonight
+`)
+
+pack('friends','Birthday circle','Stories','Bring us closer','Who would you like to share the next one with?',`
+What’s your favorite birthday morning memory|What’s the most thoughtful card you’ve received|How do you like to be celebrated|What age seemed impossibly grown up once|What would your birthday cake say besides your name|Which birthday photo makes you smile
+What’s the best invitation you’ve ever received|Who remembers dates without a reminder|What did you wish for before blowing out candles as a kid|What’s the most unexpected birthday setting you’ve seen|How have your party tastes changed|What would make a small celebration perfect
+What’s a birthday tradition you could happily skip|What’s the greatest party favor you’ve taken home|What’s a skill you gained since your last birthday|Which birthday would you repeat for the food alone|What’s a gift that taught you something|What would you put in a birthday slideshow
+What’s the sweetest surprise you’ve planned for someone|How would you spend a birthday completely outdoors|What’s a funny misunderstanding about someone’s age|Who makes growing older look fun|What’s something you’re finally old enough to appreciate|What party game still works at any age
+What would you give everybody on their birthday if you could|What’s the most memorable thing someone made for you|Which birthday memory feels like yesterday|What would your younger self pick as your birthday theme|What’s one wish you’d make for a friend this year|What do you hope to look back on next birthday
+`)
+
+pack('couples','Date night','Playful dates','Keep it casual','What part of the date would you plan for me?',`
+What would we do on a date that starts at sunrise|Where would we take a cooking class together|What would make a rainy evening feel like a date|Which restaurant booth would we claim as ours|What dress code would make us both giggle|What would we order for each other at a bakery
+How would we spend a date entirely on foot|Which song would get you dancing with me in public|What would you teach me on a creative date|Which nearby landmark have we overlooked|What would you put on a tasting menu for us|What’s a little signal that says date night has begun
+What would we build on a craft night|Which live show would you love to take me to|How would we turn grocery shopping into a date|What’s our ideal length for a weekend getaway|What would you pack for a rooftop picnic|Which city would we explore after dark
+How would you turn our living room into a cinema|What would our double date partners be like|What would you like to photograph on a walk together|What’s the perfect way to end a summer date|Which game would make us lose track of time|What would we do if our reservation got canceled
+What’s your favorite way to get ready for me|How could we surprise each other for under five dollars|Which bookshop section would you lead me to|What would a date inspired by our favorite movie involve|What would we put on a map of our favorite spots|What would make tonight worth remembering
+`)
+
+pack('couples','Pillow talk','Connection','Late night talks','What would help you say more about that?',`
+What helps you put down the day when we’re together|When do you feel most understood without talking|What’s something you’ve been turning over in your mind|What does a peaceful evening together sound like|What do you notice about me when the house goes quiet|What worry feels lighter when we share it
+What’s a question you’d like me to ask more often|What does tenderness mean on a stressful day|When do you feel most comfortable being silly with me|What do you like hearing before you fall asleep|How do you know when I’m really listening|What makes quiet time together different from time alone
+What’s a memory you’d like me to tell in my own words|What’s a feeling you’re still finding language for|What would you like us to worry less about|When have you seen me grow in a way I didn’t notice|What does a soft landing after a hard week look like|What’s something we could take less personally
+What’s a truth about us you wish we’d known sooner|How do we make space for separate dreams|What do you enjoy about our differences at night|What part of tomorrow would you like help with|What’s a moment lately when you felt protected|What part of being loved took getting used to
+What would you whisper to us on our first night together|How do you like to reconnect after a busy stretch|What’s an unspoken ritual you treasure|What’s a daydream you return to when you can’t sleep|What do you hope we laugh about in old age|What should we leave until morning
+`)
+
+pack('couples','Remember when','Rediscovering us','Bring us closer','How do you think I remember that moment?',`
+What did you notice about my voice at first|What’s the earliest photo of us you can picture|When did we first feel like a team|What did you tell someone after our first conversation|Which early plan of ours went wonderfully wrong|Which street reminds you of the start of us
+When did I first make you laugh really hard|What did you think of my taste in music|What was the first thing we got good at together|Which small purchase felt like a milestone|When did you realize you could relax around me|What did you find mysterious about me
+What’s a detail you remember from our first trip together|What early misunderstanding seems funny now|What did we spend hours talking about|When did you notice me adopting one of your sayings|What’s a message from me you remember by heart|Which of our adventures deserves a sequel
+What did we learn the first time we cooked together|When did you first see my competitive side|Where did we have a conversation that changed our plans|What’s a time I showed up when you didn’t expect it|Which shared first felt a little scary|What was the first favor you remember asking me
+What did our early dates smell like|Which inside joke has lasted the longest|What’s a time we made the best of a delay|What’s a gift from me you remember for the timing|What’s something we once thought we’d never do|Which chapter of us would make a great short film
+`)
+
+pack('couples','Before we met','Rediscovering us','Make me think','How does that part of your past show up between us?',`
+Who taught you what a good partnership could look like|What did you think your home would look like by now|What family saying still pops into your head|What did you learn about sharing from growing up|Who gave you space to be yourself early on|What was your idea of romance at sixteen
+What did weekends look like before I knew you|What did you want to keep doing even after falling in love|How did your household settle disagreements|What was the first big decision you made independently|Which friend helped shape your sense of humor|What did your childhood room say about you
+What did you learn about money from watching adults|What did someone teach you about welcoming strangers|What did you cook when you were learning to look after yourself|How did you celebrate little victories before we met|What friendship taught you to listen|What was your favorite place to be alone
+Which part of your hometown would explain something about you|What was your first experience of caring for someone|How did you know people were proud of you|What did you believe couples always agreed on|What did you read that shaped your view of love|Which old hobby would you like to introduce me to
+What were you hoping would happen the year we met|What did you practice saying before a big moment|What was your first taste of freedom|Who would have predicted we’d get along|What did you learn from living differently than you do now|What would surprise me about a normal day in your old life
+`)
+
+pack('couples','Our next chapter','Our future','Make me think','What would you want us to decide together first?',`
+What would you like our home to make easier|Which shared responsibility could we approach in a new way|What do you hope we’ll be learning at sixty|What small investment would give us more time together|What’s a tradition we could begin this month|How would we like to welcome guests years from now
+Which long trip would you like to plan slowly|How should we make big decisions when we’re equally unsure|What would we do with an extra room|What do you hope we keep doing separately|Where could we contribute something together|What would a healthy rhythm of work and play look like
+Which shared skill would make our future easier|How would we stay playful through a big change|What would we like to be known for among our friends|What would make us consider moving|How could we protect time for each other on busy days|What’s a shared goal that doesn’t cost anything
+How do you imagine us spending a month off together|What would you love to grow old collecting|How might we make our routines friendlier to our future selves|What could we do to meet people outside our usual circle|What would you like to see on our calendar next spring|Which family recipes should we keep alive
+What does feeling prepared mean to you|How do you hope we’ll handle changing plans|What would our future selves thank us for starting today|What milestone should we define for ourselves|What could we simplify before our next adventure|What would the last page of our next chapter say
+`)
+
+pack('couples','Reignite the spark','Intimacy','Spark romance','How can we check in with each other about what feels right?',`
+What’s a way I flirt that still catches you off guard|What kind of kiss makes you feel welcomed home|How do you like to let me know you want closeness|What’s a compliment that makes you feel especially attractive|How do you like to be held after a long day|What makes a moment feel private even in a busy place
+What does taking things slowly look like for us|What kind of music sets a romantic mood for you|How can I make it easier to say what feels good|What’s a playful way to ask for a kiss|What helps you move from daily tasks into a romantic mood|What kind of touch do you enjoy when we’re out together
+What’s your favorite way to cuddle on a lazy morning|What makes a love note feel flirtatious|How would you like me to respond when you need space|What makes a slow dance feel special|How does anticipation change a date for you|What’s a tiny detail about me that you find charming
+How can we be more playful about initiating affection|What feels romantic to you beyond what we see in movies|How do you like affection to change when you’re tired|What does a comfortable check-in sound like to you|When do you feel most at ease in your own skin with me|How do you like to receive a surprise hug
+What makes eye contact feel meaningful between us|What would you like us to take more time over|How could we make a familiar romantic ritual feel new|What would your ideal slow morning together include|What helps you feel cared for after a vulnerable conversation|How do you want us to keep talking about intimacy as we change
+`)
+
+pack('couples','The two of us','Playful dates','Make me laugh','What would be my funniest line in that scene?',`
+What would our neighbors name a sitcom about us|Which one of us would negotiate better with aliens and why|What object would narrate our daily life best|What would our couple mascot be|What ridiculous contest could we win as a pair|What would you put on my personal warning label
+What would we argue about on a spaceship|How would you describe my cooking to a time traveler|What should our secret handshake involve|Which of my expressions deserves its own emoji|What’s the strangest thing we agree on|What would we put in a museum of our bad ideas
+What would our rival detective agency get wrong about us|Which of our routines would confuse a visiting penguin|How would you pitch me as a game show contestant|What animal captures my energy before breakfast|What’s our unofficial slogan when assembling furniture|Which of us would survive longer in a musical and why
+What would a tour guide point out in our fridge|Which tiny disagreement deserves a courtroom reenactment|What’s the most dramatic way to ask me to pass the salt|What would we sell from a very niche food truck|What silly trophy should I present you with tonight|What would a marching band play when we enter a room
+What’s the worst matching outfit we could pull off|Which of my habits would make a great dance move|What would our pets or plants say we talk about too much|What would our superhero duo do on its day off|What fictional couple would be terrible vacation buddies for us|How would you explain our best joke using only five words
+`)
+
+pack('couples','Anniversary','Connection','Bring us closer','What would you want to remember about us next year?',`
+What’s a moment this year when you were glad it was us|What did we handle more gracefully than before|What was your favorite ordinary meal together this year|What’s something we did that felt like a fresh start|What did you learn about my way of caring|What made us laugh at just the right moment
+What did we do well when plans got complicated|Which photo from this year deserves a frame|What’s the best thing we decided together recently|What did you notice me practicing|What quiet achievement of ours would you toast|What part of our home tells this year’s story
+How have we gotten better at asking for help|What did we discover about sharing space|What’s something you’d like to thank me for twice|Which outing would be fun to repeat every year|What’s a little habit of ours you’d like to protect|What did we each bring to a difficult day
+What’s a place we turned into our own this year|What small choice made a big difference for us|How have we made each other more curious|What moment would you describe in a letter to us|What was the best thing we said yes to together|What surprised you about the way we celebrated something
+What’s one thing I got right without realizing it|How has our idea of quality time shifted|What do you want to remember about how we started|What’s a memory of us you wish had a soundtrack|What would you put on the cover of our yearbook|What’s one word you’d choose for our next year and why
+`)
+
+pack('family','Bedtime','Feelings','Late night talks','What picture would you draw to remember that?',`
+What was the coziest part of today|What color would you give today|What do you hope shows up in a dream tonight|What would you tell a star about your day|What was the last thing that made you giggle|How could we make tomorrow morning easier
+What did you hear today that you liked|What was a little bit tricky today|What would you like a bedtime story to be about|What thought would you like to put away until morning|Who would you send a goodnight wish to|What makes a room feel safe at night
+What did you notice about the sky today|What was a moment you wanted to last longer|Who made today a little brighter|What would you like to try again tomorrow|What do you like about being tucked in|What would you name a dream about today
+What did you make with your hands today|What was the best surprise of the day|What would a sleepy version of you tell a busy version of you|What’s your favorite sound when the lights go out|Which part of today would make a good picture book|What did you do today that took courage
+What would help your thoughts slow down|What was the kindest thing you saw today|What’s one thing we could do together tomorrow|What was the funniest face you saw today|How do you know your body is ready to rest|What would you like the last word of today to be
+`,'012')
+
+pack('family','After school','Your world','Keep it casual','What would you show me if I came along?',`
+Which part of the day went by fastest|Where did you sit at lunch and what could you see|What did somebody explain really well|What would you change about your classroom|What was happening when the room got quiet|What made someone laugh today
+What question did you want to ask|What did you do while waiting for something|What’s the most interesting thing on the wall at school|Who would you pick to help teach a lesson|What did you figure out on your own|What did you notice on the way home
+What’s the best spot to talk to a friend|What would you add to the lunch menu|Which school supply did you use most today|What did you wish you had more time to finish|How did you help someone today|What do people talk about on breaks
+What did you learn that surprised you|Which part of the day would you like to teach me|What did you do differently from yesterday|What’s a game people are playing lately|What did someone do that was thoughtful|What’s a new word you heard
+Which part of today needed the most energy|What would a visitor have wondered about today|What’s one rule you think works well|What’s something you want to remember for tomorrow|What did you enjoy doing with a group|What’s the first thing you want to do now that you’re home
+`,'012')
+
+pack('family','Big dreams','Big questions','Make me think','What could we try together this week?',`
+What would you build if you had a big workshop|What would you teach a room full of curious people|Where would you go on a research trip|What’s something you’d like to be the first to do|What would you grow on a farm of your own|What would you love to see through a telescope
+How would you make your street more fun|What could you invent to help animals|Who would you invite to help you make a movie|What would you do if you had a whole day to practice one thing|What place would you like to draw from real life|What would you do with a giant empty field
+What kind of shop would you open near home|What would your own sports team be called|What would you design for someone much smaller than you|What would you explore at the bottom of the sea|What would a book about your biggest idea be called|How would you make it easier for friends to meet
+What’s something you’d love to teach yourself|What would you like to be able to fix|What animal would you study for a year|What would you put in a park you designed|Who would you like to see at work for a day|What would you do with a room full of instruments
+What would a perfect place to learn look like|What’s something you would like to make with me|Which mountain would you like to see from the top|What would you put on a stage in front of a crowd|What would you like to try even if it took a hundred tries|How would you celebrate making a dream come true
+`)
+
+pack('family','If I ran the house','Play pretend','Make me laugh','What would happen on the first day of your new rule?',`
+What would be our official family uniform|What would be the punishment for a terrible pun|What would you make the doorbell say|What would be our first rule for visiting dinosaurs|What would you replace our chairs with|What should happen whenever someone sneezes
+What would be the best name for our kitchen|Which chore would you give a friendly giant|What should our front door look like on Fridays|What silly word would unlock the snack cupboard|Which room needs a slide|How should we celebrate matching a pair of socks
+How would you choose the family DJ|What would be our rule for breakfast in bed|Which animal would you hire to wake us up|What should we do when the floor turns to lava|How would we get around if walking were banned|What would we keep in a secret drawer
+What would you put in charge of lost toys|What should our family cheer sound like|What would a daily parade around the house look like|Where should a tiny dragon sleep|What snack would become a required food group|Which relative would be our chief joke tester
+How would you turn cleaning into a race|What would replace clocks in our house|What would we put in a swimming pool besides water|Which kitchen tool would be your royal crown|What would be the rules of upside-down day|What should we name our house if it could fly
+`)
+
+pack('family','Growing up','Feelings','Bring us closer','What kind of support would feel good from me?',`
+What’s a choice you’d like more say in|What makes you feel respected at home|How do you tell when you’re ready for more responsibility|What’s something you’ve grown out of but still love|What helps you feel at ease meeting someone new|How do you know when a friend needs space
+What’s a skill you wish someone had explained sooner|What’s a way you’ve become more independent lately|What’s something you’d like us to keep doing as you get older|What’s a time you spoke up for a friend|What makes advice easy to hear|How do you like someone to check in after a hard day
+What’s something you’re still working out about friendships|What part of getting older feels exciting right now|What makes it easier to ask for a second try|What do you wish people noticed about your effort|What do you like about your changing interests|How do you know when you need a break from people
+What’s a new responsibility you’re proud to handle|What do you find easier to talk about while doing something else|What would you like to be trusted with|How do you decide whose opinion matters to you|What’s a new way we could spend time together|What’s a sign that someone really knows you
+When do you feel pressure to act older than you feel|What would make it easier to admit you’re unsure|What does having privacy mean to you|Which part of your day would you like to manage yourself|What’s something we can laugh about more easily now|What do you hope I always remember about you at this age
+`,'123')
+
+pack('family','Across generations','Our family','Late night talks','What was different for each of us at that age?',`
+Which family custom makes more sense to you now|What do we have in common that surprised you|What’s a conversation you’d like us to revisit with fresh eyes|How has the meaning of home changed for you|Which family story deserves another version|What do you wish we had more photos of
+What did you learn from watching me handle change|Which family expectation would you like to rethink|What do we each find hard about asking for help|What are we still learning about giving each other space|Which of our differences makes life more interesting|How can we stay close when our schedules change
+What do you want younger relatives to know about our family|What did an older relative teach you without realizing it|Which part of our family history would you like to research|How is friendship different across our generations|What would you like to write down before we forget|What’s one way we could listen better to each other
+How has technology changed the way we say we care|What’s something we’ve come to agree on over time|What was a turning point in how we communicate|What does being there for each other mean at this stage|Which family object would you take to a new home|What do you admire about how another generation lives
+What would you like our visits to feel like|What makes it easier for us to disagree kindly|How has our idea of a family celebration evolved|What’s one way our roles have shifted|What’s a story about us you hope gets passed on|What do you think we’ll understand better in ten years
+`,'23')
+
+pack('family','Ask a parent','Turn the tables','Keep it casual','What would you have shown me if I’d been there?',`
+What was your favorite thing to do before school|What did your best friend’s home look like|What did you do when you had to wait a long time|Who made you laugh the most at my age|What did you wish your room had|What snack did you like to make for yourself
+What was your favorite hiding place outdoors|What did your family do on a quiet Sunday|What was your favorite playground game|Which song did you sing even when you got the words wrong|What did you think the future would look like|What was your first job around the house
+What was something you learned from a neighbor|What did you do when the electricity went out|What did you like to borrow from the library|What was the best part of a long school break|Who picked out your clothes when you were little|What did you do when a toy broke
+What was the first thing you learned to cook|What did you love about your favorite teacher|What was your silliest haircut like|What did you do to make someone feel better|What was the first animal you got to know|What did you want to keep in your pockets
+What made you excited to get out of bed|What was hard about learning something you do well now|What did you like to do with your own parents|Who taught you a game you could teach me|What did you wish grown-ups would let you try|What’s a funny story about the first time you took care of me
+`)
+if (typeof module !== 'undefined') module.exports = packs;
+</script>
+<script>const moodNames = ['Make me laugh','Keep it casual','Make me think','Bring us closer','Late night talks','Spark romance'];
+const topicMoods = {
+  friends: [1,1,4,0,4],
+  couples: [3,0,3,5,2],
+  family: [0,1,4,3,2,1]
+};
+
+function enrich(kind, age, originals, topics, collections) {
+  const core = originals.map(card => ({
+    ...card, mood: moodNames[topicMoods[kind][topics.indexOf(card.group)]]
+  }));
+  for (const pack of collections) {
+    if (pack.kind !== kind || !pack.ages.includes(age)) continue;
+    for (const prompt of pack.prompts) {
+      core.push({prompt, pack:pack.name, group:pack.group, mood:pack.mood, follow:pack.follow});
+    }
+  }
+  return core;
+}
+
+const activities = [
+  'Act out your morning routine in slow motion. Who can narrate it?',
+  'Describe the person beside you using three foods. Explain your menu.',
+  'Draw a favorite memory in the air. Let someone guess it.',
+  'Tell two truths and a tall tale. See who spots the invention.',
+  'Give someone here a tiny award. Make a grand speech about it.',
+  'Start a story with “The doorbell rang twice.” Take turns adding a line.',
+  'Pretend you’re on a cooking show. Sell us an invisible sandwich.',
+  'Make up a handshake together. Give it a name.',
+  'Predict everyone’s dream vacation. Let them correct your travel plans.',
+  'Pick a nearby object and pitch it as an invention from the future.',
+  'Choose a memory you share. Take turns filling in the details.',
+  'Describe today as a weather forecast. Include a chance of something silly.',
+  'Try to make each other laugh using only your eyebrows.',
+  'Give each other a compliment that has nothing to do with looks.',
+  'Plan a ten-minute adventure you could actually take this week.',
+  'Describe a film badly in five words. Let the others guess.',
+  'Choose a superpower for someone here and explain your choice.',
+  'Imagine we’re in a band. Pick a name and assign everyone a role.',
+  'Describe a favorite photo without showing it. Who can picture the scene?',
+  'Give a tiny object a big personality. Introduce it to the group.'
+];
+function activityCards(kind) {
+  const bonus = {
+    friends:['Invent a motto for this group. Try saying it in unison.', 'Give each person a role in a pretend heist for the last cookie.'],
+    family:['Kids, interview a grown-up about a toy they wanted. Then swap.', 'Make up a family cheer. Let the youngest person direct.'],
+    couples:['Plan a surprise date together, alternating one detail at a time.', 'Recreate your first hello, then tell the story from both sides.']
+  };
+  return activities.concat(bonus[kind]).map(prompt => ({prompt, group:'Surprise activity', activity:true}));
+}
+
+// Compose only compatible places, projects and constraints. Draw a combination
+// by index so the browser never has to store thousands of full cards.
+const projects = ['put on a play','open a café','host a treasure hunt','throw a party','start a club','make a movie','build a fort','run a festival','design a game','create a museum','plan a picnic','stage a talent show'];
+const places = ['on a houseboat','in a giant treehouse','on the moon','in a castle','in a forest clearing','on a tiny island','in an empty stadium','at the bottom of the sea','in a sleepy village','in a floating city','on a train','in a magical garden'];
+const challenges = ['with only an hour to prepare','with a talking dog in charge','without using electricity','using only things we could carry','with a tiny budget','with a dragon as our first guest','without making a sound','in the middle of a snowstorm','with everything painted blue','with robots as helpers','for a group of giants','with a surprise visit from our future selves'];
+const combinationCount = projects.length * places.length * challenges.length;
+function combination(id) {
+  const project = projects[id % projects.length];
+  const place = places[Math.floor(id / projects.length) % places.length];
+  const challenge = challenges[Math.floor(id / projects.length / places.length)];
+  return {group:'What if', generated:true, id,
+    prompt:'How would we ' + project + ' ' + place + ' ' + challenge + '?',
+    follow:'Which of us would handle the hardest part, and how?'};
+}
+
+function localDay(date = new Date()) {
+  return Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()) / 86400000;
+}
+function isAvailable(card, prefs, day) {
+  return !prefs.hidden.some(c => c.prompt === card.prompt) &&
+    !prefs.later.some(c => c.prompt === card.prompt && c.until > day);
+}
+
+function dailyCard(pool, day, allowed) {
+  const eligible = pool.filter(c => !['Deeper','Intimacy'].includes(c.group));
+  for (let i=0; i<eligible.length; i++) {
+    const card = eligible[(day * 37 + i) % eligible.length];
+    if (allowed(card)) return card;
+  }
+}
+
+// Resolve the conversation intent once so both controls stay on the same topic.
+// Role-specific and sensitive topics take precedence over words in the prompt.
+const styles = {
+  interview: [
+    ['Junior reporter', 'Kids, ask the question. Give your parent time to tell the story.'],
+    ['Family podcast', 'Introduce your parent as today’s guest, then ask the question.'],
+    'What detail do you remember most clearly?', 'What would surprise me about that?', 'What would you like me to know about you back then?'
+  ],
+  gentle: [
+    ['Take your time', 'Pause for a moment. Each of you can answer for yourself or pass.'],
+    ['Just listen', 'One person shares. The other listens without trying to fix anything.'],
+    'What part feels most important to you?', 'What would you like me to understand?', 'What would feel supportive right now?'
+  ],
+  intimacy: [
+    ['Your own words', 'Take turns sharing only what feels comfortable. Speak for yourself.'],
+    ['Listen first', 'Let one partner finish. Ask before sharing your own thoughts.'],
+    'What would make that feel comfortable for you?', 'How could I check in with you about that?', 'What would you like me to remember?'
+  ],
+  imagine: [
+    ['Build together', 'Start with one idea. The next person adds a detail to it.'],
+    ['Two versions', 'Give a sensible answer, then try the wildest version you can imagine.'],
+    'What could go hilariously wrong?', 'What would the next scene look like?', 'What detail would make it even more surprising?'
+  ],
+  memory: [
+    ['Set the scene', 'Start with a sound, a color or a place from the memory.'],
+    ['Memory lane', 'Tell your story, then invite someone else to share a memory it brings back.'],
+    'What happened next?', 'What detail can you still picture?', 'What do you notice about it now that you missed then?'
+  ],
+  dilemma: [
+    ['Switch sides', 'Give your answer, then make the best case for another view.'],
+    ['Think first', 'Pause so everyone can decide before hearing anyone else’s answer.'],
+    'What could change your mind?', 'Who else would be affected?', 'What makes the choice tricky?'
+  ],
+  plans: [
+    ['Small and big', 'Try a tiny version of your idea, then a dream version.'],
+    ['Team up', 'Share an idea and invite someone to suggest one way to help.'],
+    'What’s a first step you’d actually enjoy?', 'What part excites you most?', 'What would you try with a whole day free?'
+  ],
+  funny: [
+    ['Straight face', 'Deliver your answer like a very serious news report.'],
+    ['Make a case', 'Pitch your answer as if it deserves a prize.'],
+    'What’s the funniest argument for that answer?', 'Who would disagree most loudly?', 'What would make it even more ridiculous?'
+  ],
+  everyday: [
+    ['Guess first', 'Let someone guess your answer before you share it.'],
+    ['All-play', 'Take turns answering the same question. Anyone can pass.'],
+    ['Pass it on', 'After answering, choose who draws next.'],
+    'What made you think of that?', 'What little detail would you add?', 'What would surprise someone about your answer?'
+  ]
+};
+
+function styleFor({group, pack, prompt, generated}) {
+  if (group === 'Intimacy') return 'intimacy';
+  if (group === 'Turn the tables') return 'interview';
+  if (['Feelings','Connection','Deeper','Our family'].includes(group)) return 'gentle';
+  if (generated || ['Play pretend','Imagination'].includes(group)) return 'imagine';
+  if (pack === 'Moral dilemmas') return 'dilemma';
+  if (['Unpopular opinions','The two of us'].includes(pack)) return 'funny';
+  if (['Big dreams','New beginnings'].includes(pack) || /\b(goal|dream you|hope to|want to learn)\b/i.test(prompt)) return 'plans';
+  if (group === 'Playful dates') return 'imagine';
+  if (group === 'Our future') return 'gentle';
+  if (/\b(remember|memory|memories|childhood|when did|a time when|first met|growing up)\b/i.test(prompt)) return 'memory';
+  if (/\b(imagine|invent|if you could)\b/i.test(prompt) && group === 'Light & fun') return 'imagine';
+  if (['Big questions','Meaningful'].includes(group)) return 'gentle';
+  return 'everyday';
+}
+
+const cues = [
+  [/\b(snack|dish|meal|food|bread|dessert|flavor|pizza|recipe|sandwich)\b/i, 'What taste or texture makes it stand out?'],
+  [/\b(music|song|playlist|anthem)\b/i, 'What mood does that music put you in?'],
+  [/\b(smell|scent)\b/i, 'Where does that smell take you?'],
+  [/\b(photo|picture|postcard)\b/i, 'What would we see just outside the frame?'],
+  [/\b(nickname|name)\b/i, 'What’s the story behind the name?'],
+  [/\b(skill|hobby|practice)\b/i, 'What would you tell someone just starting out?'],
+  [/\b(friend|friendship)\b/i, 'What does that tell you about what matters in a friendship?'],
+  [/\b(trip|vacation|travel|journey)\b/i, 'Which part of the journey would you tell people about first?'],
+  [/\b(laugh|giggle|smile)\b/i, 'Which part still makes you smile?']
+];
+
+function cardExtras(card, random = Math.random) {
+  const style = styleFor(card);
+  const entries = styles[style];
+  const twists = entries.filter(Array.isArray);
+  const sparks = entries.filter(item => typeof item === 'string');
+  if (card.pack === 'After school') sparks.unshift('What would you show me if I came along?');
+  if (card.pack === 'Bedtime') sparks.unshift('What picture would you draw to remember that?');
+  if (card.pack === 'Date night') sparks.unshift('What would make that date feel like us?');
+  if (card.pack === 'Moral dilemmas') sparks.unshift('Whose point of view might change your answer?');
+  if (card.group === 'Our future') sparks.unshift('How do you imagine us getting there together?');
+  if (card.group === 'Turn the tables') sparks.unshift('What would you like me to know about you back then?');
+  if (card.group === 'Our family') sparks.unshift('What could we learn from each other about that?');
+  if (card.group === 'Connection') sparks.unshift('What would you like me to notice next time?');
+  if (card.follow && ['imagine','dilemma','intimacy','plans'].includes(style)) sparks.push(card.follow);
+  const angles = [...new Set(sparks)];
+  // Vary the starting angle across cards without changing it on a toggle.
+  const offset = card.prompt.length % angles.length;
+  angles.push(...angles.splice(0, offset));
+  const cue = ['everyday','memory'].includes(style)
+    ? cues.find(([pattern]) => pattern.test(card.prompt))?.[1] : null;
+  if (card.generated) angles.unshift(card.follow, 'How would you work around that constraint?');
+  if (cue) angles.unshift(cue);
+  return {twist:twists[Math.floor(random()*twists.length)], sparks:[...new Set(angles.filter(Boolean))]};
+}
+
+function followUps(card) {
+  return cardExtras(card, () => 0).sparks;
+}
+
+if (typeof module !== 'undefined') module.exports = {cardExtras, isAvailable, enrich, dailyCard, localDay, combination, combinationCount, activityCards, followUps};
+</script>
 <script>const groups = {
   'Light & fun': [
     'What’s a small thing that made you smile this week?',
@@ -611,7 +1103,7 @@ const family = {
 const decks = {friends: groups, couples, family};
 const optIn = new Set(['Deeper', 'Intimacy']);
 
-function cardsFor(kind, age = '') {
+function originalCards(kind, age = '') {
   if (kind === 'friends') return cards;
   return Object.entries(decks[kind]).flatMap(([group, entries]) => {
     const prompts = kind === 'family'
@@ -621,7 +1113,14 @@ function cardsFor(kind, age = '') {
   });
 }
 
-function makeDeck(random = Math.random, custom = [], seen = new Set(), base = cards) {
+const collections = typeof module === 'undefined' ? packs : require('./packs');
+const expand = typeof module === 'undefined' ? enrich : require('./variety').enrich;
+
+function cardsFor(kind, age = '') {
+  return expand(kind, age, originalCards(kind, age), Object.keys(decks[kind]), collections);
+}
+
+function makeDeck(random = Math.random, custom = [], seen = new Set(), base = cards, allowed = () => true, prefer = () => false) {
   const pool = base.concat(custom);
   let mode;
   const active = new Set(pool.map(card => card.prompt));
@@ -633,14 +1132,17 @@ function makeDeck(random = Math.random, custom = [], seen = new Set(), base = ca
 
   function next(category = mode ?? 'Mix it up') {
     const previous = history[position];
+    if (mode === undefined) mode = category;
     if (category !== mode) {
       mode = category;
       history = [];
       position = -1;
     }
     if (position + 1 < history.length) return history[++position];
-    const eligible = pool.filter(card => mode === 'Mix it up'
+    const eligible = typeof mode === 'function' ? pool.filter(c => allowed(c) && mode(c))
+      : pool.filter(card => mode === 'Mix it up'
       ? !optIn.has(card.group) : card.group === mode);
+    if (!eligible.length) return null;
     let remaining = eligible.filter(card => !seen.has(card.prompt));
     if (!remaining.length) {
       // Only reopen the exhausted filter. Other categories keep their progress.
@@ -648,52 +1150,34 @@ function makeDeck(random = Math.random, custom = [], seen = new Set(), base = ca
       for (const card of eligible) seen.delete(card.prompt);
       remaining = eligible.filter(card => card.prompt !== last);
     }
-    const card = remaining[Math.floor(random() * remaining.length)];
+    if (!remaining.length) remaining = eligible;
+    // Give a little extra weight to favorite topics, only among unseen cards.
+    const liked = remaining.filter(prefer);
+    const choices = liked.length && random() < 0.25 ? liked : remaining;
+    const card = choices[Math.floor(random() * choices.length)];
     seen.add(card.prompt);
+    return insert(card);
+  }
+  function insert(card) {
+    history.splice(position + 1);
     history.push(card);
     position++;
     return card;
   }
   return {
-    next,
+    next, insert,
+    get canGoForward() { return position + 1 < history.length; },
+    forget(prompt) {
+      position -= history.slice(0, position + 1).filter(c => c.prompt === prompt).length;
+      history = history.filter(c => c.prompt !== prompt);
+    },
     get canGoBack() { return position > 0; },
     back() { return history[position > 0 ? --position : position]; }
   };
 }
 
 
-const twists = [
-  ['Guess first', 'Before you answer, let the others guess what you’ll say.'],
-  ['All-play', 'Everyone gets a turn with this question. Passing is always fine.'],
-  ['Pass it on', 'After you answer, choose who draws the next card.']
-];
-
-const sharedTwists = [
-  ['Memory lane', 'Tell each other about a memory this brings back.'],
-  ['Appreciation', 'Share one thing you appreciate about each other.'],
-  ['Make a promise', 'Pick one little thing you’d both like to do together.']
-];
-const deckTwists = {
-  friends: twists,
-  couples: [...sharedTwists,
-    ['Guess my answer', 'Guess what your partner might say, then let them tell you.'],
-    ['Switch perspectives', 'Try answering as each other. How close did you get?']],
-  family: [...sharedTwists, twists[1],
-    ['Turn the tables', 'Kids, ask your parent this question about when they were your age.']]
-};
-
-function cardExtras(group, random = Math.random, kind = 'friends') {
-  const sparks = ['What little detail would you add?', 'What made you think of that?',
-    'Who would you love to share that with?'];
-  if (group === 'Stories') sparks.push('What happened next?', 'What do you remember most clearly?');
-  if (group === 'Imagination') sparks.push('What could go hilariously wrong?', 'What would you do first?');
-  const pick = list => list[Math.floor(random() * list.length)];
-  if (kind === 'couples') sparks.push('How could we make room for that together?');
-  if (kind === 'family') sparks.push('What would you like to ask me about that?');
-  const choices = group === 'Turn the tables' ? sharedTwists : deckTwists[kind];
-  return {twist: pick(choices), spark: ['Story spark', pick(sparks)]};
-}
-if (typeof module !== 'undefined') module.exports = {cards, makeDeck, cardExtras, validQuestion, cardsFor, decks};
+if (typeof module !== 'undefined') module.exports = {cards, makeDeck, validQuestion, cardsFor, decks};
 
 function validQuestion(card, kind = 'friends') {
   return typeof card?.group === 'string' && Object.hasOwn(decks[kind], card.group)
@@ -713,60 +1197,77 @@ function loadDeck() {
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
     if (!Array.isArray(stored) || !stored.every(card => validQuestion(card, kind))) throw new Error();
-    custom = stored;
+    custom = stored.map(({group,prompt}) => ({group,prompt,custom:true}));
   } catch {
     storageError = true;
   }
-  seen = new Set();
+  seen = memory.get(seenKey) || new Set();
   try {
-    const stored = JSON.parse(localStorage.getItem(seenKey));
+    const stored = memory.has(seenKey) ? null : JSON.parse(localStorage.getItem(seenKey));
     if (Array.isArray(stored)) seen = new Set(stored);
   } catch {
     // Keep the in-memory shuffle when storage is unavailable.
   }
   base = cardsFor(kind, age);
-  deck = makeDeck(Math.random, custom, seen, base);
+  activitiesPool = activityCards(kind);
+  readPreferences();
   buildFilters();
 }
 
 const select = selector => document.querySelector(selector);
-const icons = {
-  'Mix it up': 'M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3',
-  'Light & fun': 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 10V9m8 1V9m-8 5q4 6 8 0',
-  'Stories': 'M5 17C-4 6 10-1 18 5s2 17-9 14l-6 2Z M8 11h.1m4 0h.1m4 0h.1',
-  'Meaningful': 'M12 21C-10 6 9-2 12 7C15-2 34 6 12 21Z',
-  'Imagination': 'M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2v6m-3-3h6',
-  'Deeper': 'M20 15A10 10 0 0 1 9 3a9 9 0 1 0 11 12ZM17 4v6m-3-3h6'
-};
 const buttons = new Map();
 const extras = document.querySelectorAll('.extras button');
-const reveal = select('#reveal');
-let options;
+let sparks = [];
+let angle = 0;
 
-function toggleExtra(active) {
+function resetExtras(card) {
   for (const button of extras) {
-    button.setAttribute('aria-expanded', button === active);
+    button.setAttribute('aria-expanded', 'false');
+    document.getElementById(button.getAttribute('aria-controls')).hidden = true;
   }
-  reveal.replaceChildren();
-  if (!active) return;
-  const [title, message] = options[active.id];
-  const heading = document.createElement('strong');
-  heading.textContent = title;
-  reveal.append(heading, message);
+  if (!card || card.activity) return;
+  const pair = cardExtras(card);
+  select('#twistPanel strong').textContent = pair.twist[0];
+  select('#twistPanel span').textContent = pair.twist[1];
+  sparks = pair.sparks;
+  angle = 0;
+  select('#sparkPanel span').textContent = sparks[angle];
 }
 
 for (const button of extras) {
-  button.onclick = () => toggleExtra(button.getAttribute('aria-expanded') === 'true' ? null : button);
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  button.onclick = () => {
+    panel.hidden = !panel.hidden;
+    button.setAttribute('aria-expanded', !panel.hidden);
+    if (!panel.hidden) panel.scrollIntoView({block:'nearest'});
+  };
 }
 
+select('#angle').onclick = () => {
+  angle = (angle + 1) % sparks.length;
+  select('#sparkPanel span').textContent = sparks[angle];
+};
+
 function show(card) {
+  memory.set(seenKey, seen);
   try {
     localStorage.setItem(seenKey, JSON.stringify([...seen]));
   } catch {
     // Storage can be blocked or full. Continue playing in this tab.
   }
-  options = cardExtras(card.group, Math.random, kind);
-  toggleExtra(null);
+  current = card;
+  updateLove();
+  select('#later').hidden = !!(card?.activity || card?.generated);
+  select('.feedback').hidden = !card;
+  select('.extras').hidden = !card || !!card.activity;
+  resetExtras(card);
+  select('#next').disabled = !card;
+  if (!card) {
+    select('#category').textContent = 'No cards left';
+    select('article h1').textContent = 'Choose another pack or restore cards in Saved.';
+    select('#back').disabled = true;
+    return;
+  }
   select('#category').textContent = card.group === 'Turn the tables' ? 'Ask your parent' : card.group;
   select('article h1').textContent = card.prompt;
   select('#back').disabled = !deck.canGoBack;
@@ -778,40 +1279,240 @@ function show(card) {
   }
 }
 
+let current, mode, pending, turns, prefs, prefKey, activitiesPool;
+const memory = new Map();
+const mix = {label:'Mix it up', match:c => !optIn.has(c.group)};
+const generated = {label:'What if', match:() => false};
+const games = {label:'Activities', match:() => false};
+
+function readPreferences() {
+  prefKey = seenKey + '.preferences';
+  let value = memory.get(prefKey);
+  if (!value) {
+    try { value = JSON.parse(localStorage.getItem(prefKey)); } catch {}
+  }
+  prefs = value || {};
+  for (const key of ['favorites','hidden','later','played','combinations']) {
+    if (!Array.isArray(prefs[key])) prefs[key] = [];
+  }
+  select('#surprises').checked = prefs.surprises !== false;
+}
+function persist() {
+  memory.set(prefKey, prefs);
+  try {
+    localStorage.setItem(prefKey, JSON.stringify(prefs));
+  } catch {
+    select('#note').textContent = 'Storage unavailable. Changes last only in this tab.';
+  }
+}
+function allowed(card) {
+  return isAvailable(card, prefs, localDay());
+}
+function preferred(card) {
+  return mode === mix && prefs.favorites.some(c => c.group === card.group && allowed(c));
+}
+function buttonFor(parent, text, action) {
+  const b = document.createElement('button');
+  b.textContent = text;
+  b.onclick = action;
+  parent.append(b);
+  return b;
+}
+for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => b.closest('dialog').close();
+select('#explore').onclick = () => select('#browse').showModal();
+select('#surprises').onchange = event => {
+  prefs.surprises = event.target.checked;
+  persist();
+};
+
+function addMode(parent, item) {
+  const b = buttonFor(select(parent), item.label, () => {
+    select('#browse').close();
+    if (item.privateGroup === 'Intimacy' && mode.privateGroup !== 'Intimacy') {
+      pending = item;
+      select('#optIn').showModal();
+    } else activateFilter(item);
+  });
+  if (item.privateGroup === 'Intimacy') b.setAttribute('aria-haspopup','dialog');
+  buttons.set(item,b);
+}
 function buildFilters() {
   buttons.clear();
-  select('nav').replaceChildren();
-  category.replaceChildren();
-  const labels = ['Mix it up', ...Object.keys(decks[kind])];
-  labels.forEach((label, index) => {
-    const button = document.createElement('button');
-    const path = icons[label] || Object.values(icons)[index];
-    if (path) button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg>';
-    button.append(label);
-    buttons.set(label, button);
-    select('nav').append(button);
-    if (index) category.add(new Option(label, label));
-    if (label === 'Intimacy') button.setAttribute('aria-haspopup', 'dialog');
-    button.onclick = () => {
-      if (label === 'Intimacy' && button.getAttribute('aria-pressed') !== 'true') {
-        select('#optIn').showModal();
-        return;
-      }
-      activateFilter(label);
-    };
-  });
-  buttons.get('Mix it up').click();
+  for (const target of ['nav','#mixModes','#moods','#themes','#group']) select(target).replaceChildren();
+  addMode('#mixModes', mix);
+  addMode('#mixModes', generated);
+  addMode('#mixModes', games);
+  for (const label of Object.keys(decks[kind])) {
+    category.add(new Option(label,label));
+    addMode('nav',{label, privateGroup:optIn.has(label) ? label : null, match:c=>c.group===label});
+  }
+  for (const mood of moodNames) {
+    const romance = mood === 'Spark romance';
+    const match = c => c.mood === mood && (romance || !optIn.has(c.group));
+    if (base.some(match)) addMode('#moods',{label:mood, match, privateGroup:romance ? 'Intimacy' : null});
+  }
+  for (const name of new Set(base.map(c=>c.pack).filter(Boolean))) {
+    const group = base.find(c=>c.pack===name).group;
+    const restricted = optIn.has(group);
+    addMode('#themes',{label:name + (restricted ? ' · ' + group : ''),
+      privateGroup:restricted ? group : null, match:c=>c.pack===name});
+  }
+  activateFilter(mix);
 }
 
-function activateFilter(label) {
-  for (const [name, button] of buttons) button.setAttribute('aria-pressed', name === label);
-  show(deck.next(label));
+function activateFilter(item) {
+  mode = item;
+  turns = 0;
+  for (const [key,b] of buttons) b.setAttribute('aria-pressed', key === mode);
+  select('#activeMode').textContent = mode === mix ? '' : mode.label;
+  deck = makeDeck(Math.random, custom, seen, base, allowed, preferred);
+  advance();
 }
-
 select('#decline').onclick = () => select('#optIn').close();
 select('#agree').onclick = () => {
   select('#optIn').close();
-  activateFilter('Intimacy');
+  activateFilter(pending);
+};
+
+function specialCard(isGame) {
+  const recent = isGame ? prefs.played : prefs.combinations;
+  const size = isGame ? activitiesPool.length : combinationCount;
+  const get = i => isGame ? activitiesPool[i] : combination(i);
+  const start = Math.floor(Math.random()*size);
+  for (let offset=0; offset<size; offset++) {
+    const id = (start+offset)%size;
+    if (recent.includes(id)) continue;
+    const card = get(id);
+    if (!allowed(card)) continue;
+    recent.push(id);
+    if (recent.length > Math.min(100, size-1)) recent.shift();
+    persist();
+    return card;
+  }
+  const fallback = recent.find(id => allowed(get(id)));
+  if (fallback === undefined) return null;
+  recent.splice(recent.indexOf(fallback),1);
+  recent.push(fallback);
+  persist();
+  return get(fallback);
+}
+
+function advance() {
+  select('#note').textContent = '';
+  if (deck.canGoForward) return show(deck.next(mode.match));
+  // A due card returns only inside an eligible filter, never across opt-in boundaries.
+  const due = prefs.later.find(c => c.until <= localDay() && allowed(c) &&
+    (c.activity ? mode === games : c.generated ? mode === generated : mode.match(c)));
+  if (due) {
+    prefs.later.splice(prefs.later.indexOf(due),1);
+    persist();
+    seen.add(due.prompt);
+    show(deck.insert(due));
+    select('#note').textContent = 'Welcome back! Has your answer changed?';
+    return;
+  }
+  turns++;
+  const surprise = mode === mix && prefs.surprises !== false && turns%5 === 0;
+  if (mode === generated || mode === games || surprise) {
+    const card = specialCard(mode !== generated);
+    if (card) return show(deck.insert(card));
+  }
+  show(deck.next(mode.match));
+}
+
+function updateLove() {
+  const loved = prefs.favorites.some(c => c.prompt === current?.prompt);
+  select('#love').setAttribute('aria-pressed', loved);
+  select('#love').textContent = loved ? '♥ Saved' : '♡ Save';
+}
+select('#love').onclick = () => {
+  if (!current) return;
+  select('#note').textContent = '';
+  const index = prefs.favorites.findIndex(c => c.prompt === current.prompt);
+  if (index < 0) prefs.favorites.push(current);
+  else prefs.favorites.splice(index,1);
+  updateLove();
+  persist();
+};
+function putAway(later) {
+  if (!current) return;
+  prefs.later = prefs.later.filter(c => c.prompt !== current.prompt);
+  if (later) prefs.later.push({...current, until:localDay()+90});
+  else prefs.hidden.push(current);
+  deck.forget(current.prompt);
+  advance();
+  select('#note').textContent = later ? 'Set aside for 90 days. Restore in Saved.' : 'Hidden. Restore in Saved.';
+  persist();
+}
+select('#hideCard').onclick = () => putAway(false);
+select('#later').onclick = () => putAway(true);
+
+function renderShelf() {
+  const list = select('#savedList');
+  list.replaceChildren();
+  for (const [key,title] of [['favorites','Favorites'],['later','Ask again later'],['hidden','Hidden']]) {
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    list.append(heading);
+    let count = 0;
+    prefs[key].forEach((card,index) => {
+      if (optIn.has(card.group) && mode.privateGroup !== card.group) return;
+      if (key === 'favorites' && !allowed(card)) return;
+      count++;
+      const row = document.createElement('div');
+      row.textContent = card.prompt;
+      if (key === 'later') row.append(' · ' + new Date(card.until*86400000).toISOString().slice(0,10));
+      if (key === 'favorites') buttonFor(row,'Play',()=>{
+        select('#shelf').close();
+        show(deck.insert(card));
+      });
+      buttonFor(row,key === 'favorites' ? 'Unsave' : 'Restore',()=>{
+        prefs[key].splice(index,1);
+        persist();
+        renderShelf();
+        updateLove();
+        if (!current) advance();
+        select('#shelf [data-close]').focus();
+      });
+      list.append(row);
+    });
+    if (!count) list.append('No cards here yet.');
+  }
+}
+select('#library').onclick = () => {
+  renderShelf();
+  select('#shelf').showModal();
+};
+
+select('#today').onclick = () => {
+  const date = new Date();
+  const day = localDay(date);
+  const card = dailyCard(base,day,allowed);
+  const weekend = [0,6].includes(date.getDay());
+  select('#dayBonus').textContent = '';
+  if (weekend) {
+    const bonus = dailyCard(activitiesPool,day,allowed);
+    if (bonus) select('#dayBonus').textContent = 'Weekend bonus · ' + bonus.prompt;
+  }
+  select('#dayPrompt').textContent = card?.prompt ?? 'Restore a card in Saved to unlock Daily.';
+  select('#share').hidden = !card;
+  select('#shareNote').textContent = '';
+  select('#daily').showModal();
+};
+select('#share').onclick = async () => {
+  const text = select('#dayPrompt').textContent;
+  try {
+    if (navigator.share) return await navigator.share({text});
+    await navigator.clipboard.writeText(text);
+    select('#shareNote').textContent = 'Copied!';
+  } catch (err) {
+    if (err.name === 'AbortError') return;
+    const range = document.createRange();
+    range.selectNodeContents(select('#dayPrompt'));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    select('#shareNote').textContent = 'Use your device’s Copy command to share this text.';
+  }
 };
 
 for (const choice of document.querySelectorAll('#choices button')) {
@@ -843,7 +1544,7 @@ select('#sun').setAttribute('d', Array.from({length: 26}, (_, i) => {
 }).join('') + 'Z');
 select('#help').onclick = () => select('dialog').showModal();
 select('#gotIt').onclick = () => select('#instructions').closest('dialog').close();
-select('#next').onclick = () => show(deck.next());
+select('#next').onclick = advance;
 select('#back').onclick = () => show(deck.back());
 
 const editor = select('#editor');
@@ -870,8 +1571,11 @@ function updateQuestions(next, message, removedIndex = -1) {
     return;
   }
   custom = next;
-  deck = makeDeck(Math.random, custom, seen, base);
-  select('nav [aria-pressed="true"]').click();
+  for (const key of ['favorites','later','hidden']) {
+    prefs[key] = prefs[key].filter(c => !c.custom || custom.some(q=>q.prompt===c.prompt && q.group===c.group));
+  }
+  persist();
+  activateFilter(mode);
   if (removedIndex === -1 || editing === removedIndex) resetForm();
   else if (editing > removedIndex) editing--;
   renderSaved();
@@ -902,7 +1606,14 @@ function renderSaved() {
     remove.textContent = 'Remove';
     remove.setAttribute('aria-label', 'Remove ' + prompt);
     remove.onclick = () => {
-      if (confirm('Remove this question from this browser?\n\n' + prompt)) {
+      if (remove.textContent !== 'Confirm removal') {
+        remove.textContent = 'Confirm removal';
+        remove.setAttribute('aria-label','Confirm removal of ' + prompt);
+        remove.onblur = () => {
+          remove.textContent = 'Remove';
+          remove.setAttribute('aria-label','Remove ' + prompt);
+        };
+      } else {
         updateQuestions(custom.filter((_, i) => i !== index), 'Question removed.', index);
       }
     };
@@ -914,8 +1625,7 @@ function renderSaved() {
 
 select('#mine').onclick = () => {
   resetForm();
-  category.value = select('nav [aria-pressed=true]').textContent === 'Mix it up'
-    ? category.options[0].value : select('nav [aria-pressed=true]').textContent;
+  category.value = Object.hasOwn(decks[kind],current?.group) ? current.group : category.options[0].value;
   select('#scope').textContent = {
     friends: 'Deeper questions stay out of Mix it up.',
     couples: 'Only in Just Us. Intimacy stays out of Mix it up.',
@@ -936,7 +1646,7 @@ select('#cancelEdit').onclick = () => {
 input.oninput = () => input.setCustomValidity('');
 select('#questionForm').onsubmit = event => {
   event.preventDefault();
-  const card = {group: category.value, prompt: input.value.trim()};
+  const card = {custom:true, group: category.value, prompt: input.value.trim()};
   if (!validQuestion(card, kind)) {
     input.setCustomValidity('Enter a question of up to 160 characters.');
     input.reportValidity();
